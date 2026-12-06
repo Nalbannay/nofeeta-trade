@@ -65,6 +65,7 @@ function go(path,replace){const [v,sub]=String(path).split('/');
   if(v==='home'){tvTicker();tvMini()}
   if(v==='analysis'){if(['brief','calc','compound','chart'].includes(sub))asub=sub;showA()}
   if(v==='more')showPage(sub||'menu');
+  if(v==='learn'&&['basics','dict','guide'].includes(sub))showL(sub);
   if(v==='journal'&&sub==='new'){openSheet()}
   const h='#'+v+(v==='analysis'?'-'+asub:v==='more'&&sub&&sub!=='menu'?'-'+sub:'');
   if(location.hash!==h)history[replace?'replaceState':'pushState'](null,'',h);
@@ -248,13 +249,16 @@ function cmp(){const cap=n('cp-cap'),r=n('cp-ret'),nn=n('cp-n'),per=$('cp-per').
   P={cap,r,u:nm[0]};renderPlan();draw()}
 
 /* ---------- LEARN ---------- */
+const LBL=(arr,open)=>arr.map((l,i)=>`<details class="lesson"${i||!open?'':' open'}><summary><span class="n">${i+1}</span>${l.t}<span class="chev">⌄</span></summary><div class="b">${l.b}</div></details>`).join('');
+$('l-guide').innerHTML=LBL(window.GUIDE||[],true);
 $('l-basics').innerHTML=(window.LESSONS||[]).map((l,i)=>`<details class="lesson"${i?'':' open'}><summary><span class="n">${i+1}</span>${l.t}<span class="chev">⌄</span></summary><div class="b">${l.b}</div></details>`).join('');
 function dict(){const q=$('dq').value.trim().toLowerCase(),D=(window.DICT||[]).filter(d=>!q||d.join(' ').toLowerCase().includes(q));
   $('dlist').innerHTML=D.length?D.map(d=>`<div class="term"><b>${esc(d[0])}</b><span class="en">${esc(d[1])}</span><p>${esc(d[2])}</p></div>`).join(''):empty('ما لقيت هالمصطلح')}
 
 /* ---------- MORE ---------- */
-const MENU=[['news','الأخبار','عناوين الذهب والأسواق','news'],['cal','التقويم الاقتصادي','الأخبار المؤثرة ومواعيدها','cal'],['markets','الأسواق','نظرة على المعادن والعملات والمؤشرات','globe'],['install','تثبيت التطبيق','حطيه على شاشة الآيفون','dl'],['backup','نسخة احتياطية','نزلي بياناتج أو رجعيها','shield'],['settings','الإعدادات','اسمج وحجم اللوت','gear']];
-$('menu').innerHTML=MENU.map(m=>`<button class="rowbtn" data-go="more/${m[0]}"><span class="ic">${I[m[3]]}</span><span>${m[1]}<small class="mute">${m[2]}</small></span><span class="ar">←</span></button>`).join('');
+const MENU=[['guide','دليل التطبيق','شرح كل قسم وروتين يومي','book'],['news','الأخبار','عناوين الذهب والأسواق','news'],['cal','التقويم الاقتصادي','الأخبار المؤثرة ومواعيدها','cal'],['markets','الأسواق','نظرة على المعادن والعملات والمؤشرات','globe'],['install','تثبيت التطبيق','حطيه على شاشة الآيفون','dl'],['backup','نسخة احتياطية','نزلي بياناتج أو رجعيها','shield'],['settings','الإعدادات','اسمج وحجم اللوت','gear']];
+$('menu').innerHTML=MENU.map(m=>`<button class="rowbtn" data-go="${m[0]==='guide'?'learn/guide':'more/'+m[0]}"><span class="ic">${I[m[3]]}</span><span>${m[1]}<small class="mute">${m[2]}</small></span><span class="ar">←</span></button>`).join('');
+function showL(l){$$('#ltabs .chip').forEach(c=>c.classList.toggle('on',c.dataset.l===l));$$('#v-learn .subpanel').forEach(p=>p.classList.toggle('on',p.id==='l-'+l));if(l==='dict')dict()}
 function showPage(p){const ok=['menu','news','cal','markets','install','backup','settings'];if(!ok.includes(p))p='menu';
   $$('#v-more .page').forEach(e=>e.classList.toggle('on',e.id==='p-'+p));$('top').classList.toggle('sub',p!=='menu');
   if(p==='news')tvNews();if(p==='cal')tvCal();if(p==='markets')tvMkt();
@@ -287,7 +291,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');
   if(b.id==='backBtn'){go('more');return}
   if(b.dataset.a&&b.closest('#atabs')){asub=b.dataset.a;go('analysis/'+asub,true);return}
   if(b.dataset.c&&b.closest('#ctabs')){csub=b.dataset.c;showC();return}
-  if(b.dataset.l){$$('#ltabs .chip').forEach(c=>c.classList.toggle('on',c===b));$$('#v-learn .subpanel').forEach(p=>p.classList.toggle('on',p.id==='l-'+b.dataset.l));if(b.dataset.l==='dict')dict();return}
+  if(b.dataset.l){showL(b.dataset.l);return}
   if(b.dataset.s){chartSym=b.dataset.s;$$('#chsym .chip').forEach(c=>c.classList.toggle('on',c===b));tvAdv(true);return}
   if(b.dataset.n){newsMode=b.dataset.n;$$('#nmode .chip').forEach(c=>c.classList.toggle('on',c===b));tvNews(true);return}
   if(b.dataset.cs){$('g-cs').value=b.dataset.cs;S.inputs['g-cs']=b.dataset.cs;save();$$('[data-cs]').forEach(c=>c.classList.toggle('on',c===b));lot();be();so();journal();return}
