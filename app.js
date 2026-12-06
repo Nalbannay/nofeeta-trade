@@ -45,7 +45,7 @@ function tv(id,script,cfg,force){const el=$(id);if(!el||(tvDone[id]&&!force))ret
   el.innerHTML='<div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>';
   const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-'+script+'.js';s.async=true;s.text=JSON.stringify(cfg);el.appendChild(s)}
 const TVB={colorTheme:'dark',isTransparent:true,locale:'ar_AE'};
-const tvTicker=()=>tv('tv-ticker','ticker-tape',{...TVB,symbols:[{proName:'OANDA:XAUUSD',title:'الذهب'},{proName:'OANDA:XAGUSD',title:'الفضة'},{proName:'TVC:DXY',title:'الدولار DXY'},{proName:'FX:EURUSD',title:'EUR/USD'},{proName:'FX:GBPUSD',title:'GBP/USD'},{proName:'BITSTAMP:BTCUSD',title:'بيتكوين'}],showSymbolLogo:true,displayMode:'adaptive'});
+const tvTicker=()=>tv('tv-ticker','ticker-tape',{...TVB,symbols:[{proName:'OANDA:XAUUSD',title:'الذهب'},{proName:'OANDA:XAGUSD',title:'الفضة'},{proName:'CAPITALCOM:DXY',title:'الدولار DXY'},{proName:'FX:EURUSD',title:'EUR/USD'},{proName:'FX:GBPUSD',title:'GBP/USD'},{proName:'BITSTAMP:BTCUSD',title:'بيتكوين'}],showSymbolLogo:true,displayMode:'adaptive'});
 const tvMini=()=>tv('tv-mini','mini-symbol-overview',{...TVB,symbol:'OANDA:XAUUSD',width:'100%',height:'100%',dateRange:'1D',trendLineColor:'rgba(220,176,76,1)',underLineColor:'rgba(220,176,76,0.15)',underLineBottomColor:'rgba(220,176,76,0)',chartOnly:false,noTimeScale:false});
 let chartSym='OANDA:XAUUSD';
 const tvAdv=force=>tv('tv-adv','advanced-chart',{autosize:true,symbol:chartSym,interval:'15',timezone:'Asia/Kuwait',theme:'dark',style:'1',locale:'ar_AE',backgroundColor:'rgba(16,14,10,1)',gridColor:'rgba(49,43,32,0.6)',allow_symbol_change:true,hide_side_toolbar:false,calendar:false,support_host:'https://www.tradingview.com'},force);
@@ -53,7 +53,7 @@ let newsMode='gold';
 const tvNews=force=>tv('tv-news','timeline',{...TVB,feedMode:newsMode==='gold'?'symbol':'all_symbols',symbol:'OANDA:XAUUSD',displayMode:'regular',width:'100%',height:'100%'},force);
 const tvCal=()=>tv('tv-cal','events',{...TVB,width:'100%',height:'100%',importanceFilter:'0,1',countryFilter:'us,eu,gb,cn,jp'});
 const tvMkt=()=>tv('tv-mkt','market-overview',{...TVB,dateRange:'1D',showChart:true,width:'100%',height:'100%',plotLineColorGrowing:'rgba(220,176,76,1)',plotLineColorFalling:'rgba(239,107,95,1)',belowLineFillColorGrowing:'rgba(220,176,76,0.12)',belowLineFillColorFalling:'rgba(239,107,95,0.12)',symbolActiveColor:'rgba(220,176,76,0.12)',
-  tabs:[{title:'المعادن',symbols:[{s:'OANDA:XAUUSD',d:'الذهب'},{s:'OANDA:XAGUSD',d:'الفضة'},{s:'OANDA:XPTUSD',d:'البلاتين'}]},{title:'العملات',symbols:[{s:'FX:EURUSD'},{s:'FX:GBPUSD'},{s:'FX:USDJPY'},{s:'TVC:DXY',d:'مؤشر الدولار'}]},{title:'المؤشرات',symbols:[{s:'FOREXCOM:SPXUSD',d:'S&P 500'},{s:'FOREXCOM:NSXUSD',d:'Nasdaq 100'},{s:'FOREXCOM:DJI',d:'Dow 30'}]},{title:'كريبتو',symbols:[{s:'BITSTAMP:BTCUSD',d:'بيتكوين'},{s:'BITSTAMP:ETHUSD',d:'إيثيريوم'}]}]});
+  tabs:[{title:'المعادن',symbols:[{s:'OANDA:XAUUSD',d:'الذهب'},{s:'OANDA:XAGUSD',d:'الفضة'},{s:'OANDA:XPTUSD',d:'البلاتين'}]},{title:'العملات',symbols:[{s:'FX:EURUSD'},{s:'FX:GBPUSD'},{s:'FX:USDJPY'},{s:'CAPITALCOM:DXY',d:'مؤشر الدولار'}]},{title:'المؤشرات',symbols:[{s:'FOREXCOM:SPXUSD',d:'S&P 500'},{s:'FOREXCOM:NSXUSD',d:'Nasdaq 100'},{s:'FOREXCOM:DJI',d:'Dow 30'}]},{title:'كريبتو',symbols:[{s:'BITSTAMP:BTCUSD',d:'بيتكوين'},{s:'BITSTAMP:ETHUSD',d:'إيثيريوم'}]}]});
 
 /* ---------- router ---------- */
 const VIEWS=['home','journal','analysis','learn','more'];
