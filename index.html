@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#13110c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nofeeta">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Nofeeta · أدوات تداول الذهب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#100e0a;--card:#19160f;--card2:#221e16;--line:#312b20;--ink:#f3ead6;--mute:#a99e86;--gold:#dcb04c;--gold2:#f0cf86;--gs:#2b2314;--red:#ef6b5f;--green:#4cc38a;--blue:#86a9f2;--field:#0b0a07;--nav:76px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 16px)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{margin:0;line-height:1.15;text-wrap:balance}
+small,.mute{color:var(--mute);font-size:13px}
+input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.num{direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header + nav */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{width:42px;height:42px;border-radius:12px;background:var(--gs);border:1px solid var(--gold);display:grid;place-items:center;font:700 22px/1 Georgia,serif;color:var(--gold2);flex:none}
+.brand b{display:block;font-size:20px;letter-spacing:.3px}.brand span{font-size:12px;color:var(--mute)}
+.top .back{margin-inline-start:auto;display:none;min-height:40px;padding:6px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px}
+.top.sub .back{display:block}
+.tabbar{position:fixed;inset-inline:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:color-mix(in srgb,#0b0a07 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.tabbar button{border:0;background:none;color:var(--mute);display:grid;justify-items:center;gap:2px;padding:6px 2px;border-radius:14px;font-size:12px;font-weight:600;min-height:56px}
+.tabbar svg{width:24px;height:24px}
+.tabbar button.on{color:var(--gold);background:var(--gs)}
+main{max-width:980px;margin:auto;padding:16px max(4vw,14px) 8px}
+.view{display:none}.view.on{display:block;animation:fade .2s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* shared blocks */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:14px}
+.ttl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 10px}
+.ttl h2{font-size:22px}.ttl a,.ttl button.link{color:var(--gold);font-weight:600;font-size:14px;text-decoration:none;background:none;border:0}
+.pg-h{font-size:clamp(28px,7vw,40px);margin:4px 0 4px}.pg-p{color:var(--mute);margin:0 0 14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:42px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mute);font-weight:600;font-size:14px}
+.chip.on{border-color:var(--gold);color:var(--gold);background:var(--gs)}
+.btn{min-height:48px;padding:10px 18px;border-radius:14px;border:0;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1d1608;font-weight:700;font-size:16px}
+.btn.ghost{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.btn.wide{width:100%}
+.f{display:grid;gap:6px;margin-bottom:12px}.f label{font-weight:600;font-size:14px}
+input,select,textarea{min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--field);width:100%;font-weight:600;font-size:16px}
+input[inputmode]{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{min-height:auto;padding:0;border:0;background:none;accent-color:var(--gold)}
+textarea{min-height:90px;font-weight:500;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-weight:600;font-size:13px;border:1px solid currentColor;white-space:nowrap}
+.ok{color:var(--green)}.mid{color:var(--gold)}.bad{color:var(--red)}.info{color:var(--blue)}
+.neg{color:var(--red)}.pos{color:var(--green)}
+.rh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.big-l{text-align:center;color:var(--mute);margin-top:14px}
+.big{font-size:clamp(44px,12vw,72px);font-weight:700;color:var(--gold);text-align:center;line-height:1.1;direction:ltr;font-variant-numeric:tabular-nums}
+.big.sm{font-size:clamp(32px,8vw,54px)}
+.c{text-align:center;margin:4px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.stats>div{background:var(--bg);border-radius:14px;padding:12px;display:grid;gap:2px;align-content:start}
+.stats span{font-size:12px;color:var(--mute)}.stats b{font-size:17px;direction:ltr;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:420px){.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.note{font-size:14px;color:var(--mute);margin:12px 0 0}
+.empty{color:var(--mute);text-align:center;padding:34px 10px}
+.warn{border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);background:color-mix(in srgb,var(--gold) 7%,transparent);border-radius:16px;padding:12px 14px;font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="logo" aria-hidden="true">N</div>
+  <div class="brand"><b id="brandName">Nofeeta</b><span>أدوات تداول الذهب</span></div>
+  <button class="back" id="backBtn">رجوع</button>
+</header>
+
+<style>
+/* HOME */
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:20px;background:radial-gradient(120% 140% at 0% 0%,#3a2e14 0%,var(--card) 55%);border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line))}
+.hero .hi{color:var(--gold);font-weight:600}.hero h1{font-size:clamp(28px,7vw,40px);margin:6px 0}.hero .dt{color:var(--mute);font-size:14px}
+.hero svg.bar3{position:absolute;inset-inline-end:-6px;top:10px;width:132px;height:110px;opacity:.95}
+.hero .acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}
+.tv{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);margin:14px 0}
+.tv .ph{padding:16px;color:var(--mute);font-size:14px;text-align:center}
+.ses-now{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ses-now .clock{font-weight:700;font-size:15px;padding:4px 12px;border-radius:999px;border:1px solid var(--gold);color:var(--gold)}
+.tl{position:relative;margin:18px 0 6px;direction:ltr}
+.tl .row{position:relative;height:26px;margin:6px 0;background:var(--bg);border-radius:8px}
+.tl .row i{position:absolute;top:0;bottom:0;border-radius:8px;background:color-mix(in srgb,var(--mute) 30%,transparent)}
+.tl .row.open i{background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.tl .row span{position:absolute;inset-inline-start:8px;top:2px;font-size:12px;font-weight:600;direction:rtl;z-index:1}
+.tl .now{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--red);border-radius:2px;z-index:2}
+.tl .now::after{content:attr(data-t);position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--red);font-weight:700}
+.tl .ax{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:4px}
+.ses-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
+.ses-g>div{background:var(--bg);border-radius:14px;padding:10px 12px}
+.ses-g b{display:block}.ses-g .st{font-size:13px}.ses-g .hr{font-size:13px;color:var(--mute)}
+.gold-hot{margin-top:12px}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{display:grid;justify-items:center;gap:8px;padding:14px 6px;border-radius:18px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:13px;text-align:center;line-height:1.3}
+.tile svg{width:34px;height:34px}
+.tile .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#3d321a,#1b1710);border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));color:var(--gold2)}
+</style>
+<main>
+<section class="view" id="v-home">
+  <div class="hero">
+    <svg class="bar3" viewBox="0 0 132 110" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d98f"/><stop offset="1" stop-color="#b8862a"/></linearGradient></defs>
+      <path d="M18 92 L56 74 L118 82 L80 102Z" fill="#7a5a1a"/><path d="M18 92 L56 74 L56 64 L18 82Z" fill="url(#gg)"/><path d="M56 74 L118 82 L118 72 L56 64Z" fill="#d9ad4f"/><path d="M18 82 L56 64 L118 72 L80 92Z" fill="url(#gg)"/>
+      <g stroke-width="2"><line x1="34" y1="44" x2="34" y2="66" stroke="#4cc38a"/><rect x="30" y="50" width="8" height="12" fill="#4cc38a"/><line x1="50" y1="38" x2="50" y2="60" stroke="#ef6b5f"/><rect x="46" y="42" width="8" height="10" fill="#ef6b5f"/><line x1="66" y1="26" x2="66" y2="52" stroke="#4cc38a"/><rect x="62" y="32" width="8" height="14" fill="#4cc38a"/><line x1="82" y1="16" x2="82" y2="42" stroke="#4cc38a"/><rect x="78" y="20" width="8" height="16" fill="#4cc38a"/><line x1="98" y1="8" x2="98" y2="32" stroke="#4cc38a"/><rect x="94" y="12" width="8" height="14" fill="#4cc38a"/></g>
+      <path d="M26 58 Q70 40 110 10" fill="none" stroke="#f0cf86" stroke-width="3" stroke-linecap="round"/><path d="M104 8 L114 8 L112 18" fill="none" stroke="#f0cf86" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <div class="hi" id="greet">صباح الخير</div>
+    <h1>فرص اليوم،<br>بعين أوضح.</h1>
+    <div class="dt" id="today"></div>
+    <div class="acts"><button class="btn" data-go="analysis/brief">إحاطتي اليومية</button><button class="btn ghost" data-go="journal/new">+ صفقة جديدة</button></div>
+  </div>
+  <div class="tv tradingview-widget-container" id="tv-ticker"><div class="ph">الأسعار المباشرة تطلع هني</div></div>
+
+  <div class="card" id="sessions"></div>
+
+  <div class="ttl"><h2>آخر صفقة لج</h2><button class="link" data-go="journal">الكل ←</button></div>
+  <div id="home-last"></div>
+
+  <div class="ttl"><h2>الذهب الحين</h2><button class="link" data-go="analysis/chart">الشارت ←</button></div>
+  <div class="tv tradingview-widget-container" id="tv-mini" style="height:230px"><div class="ph">شارت الذهب يطلع هني</div></div>
+
+  <div class="ttl"><h2>أدواتج</h2></div>
+  <div class="tiles" id="tiles"></div>
+</section>
+
+<style>
+/* JOURNAL */
+.jstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+@media(max-width:520px){.jstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.jstats>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.jstats span{display:block;font-size:12px;color:var(--mute)}.jstats b{font-size:20px;direction:ltr;display:block;text-align:right;font-variant-numeric:tabular-nums}
+.tc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:12px;position:relative;overflow:hidden}
+.tc::before{content:"";position:absolute;inset-inline:0;top:0;height:3px;background:var(--line)}
+.tc.buy::before{background:linear-gradient(90deg,transparent,var(--green),transparent)}.tc.sell::before{background:linear-gradient(90deg,transparent,var(--red),transparent)}
+.tc-h{display:flex;align-items:center;gap:12px}
+.coin{width:46px;height:46px;border-radius:14px;flex:none;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#4a3a17,#1b1710);border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line))}
+.tc-h h3{font-size:20px;direction:ltr;text-align:right}.tc-h .sub{font-size:13px;color:var(--mute)}
+.side{margin-inline-start:auto}
+.side.buy{color:var(--green)}.side.sell{color:var(--red)}
+.tc-m{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.boxes{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px}
+.boxes>div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.boxes>div.sl{border-color:color-mix(in srgb,var(--red) 35%,var(--line))}
+.boxes span{display:block;font-size:12px;color:var(--mute)}.boxes b{font-size:20px;direction:ltr;display:block;text-align:right;font-variant-numeric:tabular-nums}
+.boxes .sl b{color:var(--red)}
+.tps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:16px 0 4px;position:relative;text-align:center}
+.tps::before{content:"";position:absolute;top:15px;inset-inline:12.5%;height:3px;background:var(--line);border-radius:2px}
+.tps .t{position:relative;display:grid;justify-items:center;gap:4px;font-size:12px;color:var(--mute)}
+.tps .d{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:13px;color:var(--mute)}
+.tps .t.hit .d{background:var(--green);border-color:var(--green);color:#0d1f15}.tps .t.hit{color:var(--green)}
+.tps b{font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}.tps .t.hit b{color:var(--green)}
+.tc-n{font-size:14px;color:var(--mute);margin:10px 0 0;white-space:pre-wrap}
+.tc-a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.tc-a button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card2);font-weight:600;font-size:14px}
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:50;display:none;background:rgba(0,0,0,.6);align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.sheet .in{width:min(640px,100%);max-height:92vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.sheet .grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.seg{display:flex;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.seg button{flex:1;min-height:46px;border:0;background:transparent;color:var(--mute);font-weight:700}
+.seg button.on[data-v=buy]{background:color-mix(in srgb,var(--green) 20%,transparent);color:var(--green)}
+.seg button.on[data-v=sell]{background:color-mix(in srgb,var(--red) 20%,transparent);color:var(--red)}
+.seg button.on{background:var(--gs);color:var(--gold)}
+</style>
+<section class="view" id="v-journal">
+  <h1 class="pg-h">سجلّي</h1>
+  <p class="pg-p">سجلي كل صفقة تدخلينها، وشوفي نتايجج الحقيقية مع الوقت.</p>
+  <div class="jstats" id="jstats"></div>
+  <div class="rh" style="margin-bottom:12px">
+    <div class="chips" id="jfilter"><button class="chip on" data-f="all">الكل</button><button class="chip" data-f="open">مفتوحة</button><button class="chip" data-f="win">رابحة</button><button class="chip" data-f="loss">خاسرة</button></div>
+    <button class="btn" id="jnew" style="min-height:44px;font-size:15px">+ صفقة</button>
+  </div>
+  <div id="jlist"></div>
+</section>
+
+<div class="sheet" id="tsheet" role="dialog" aria-modal="true" aria-labelledby="tsheet-h"><div class="in">
+  <div class="grab"></div>
+  <div class="rh"><h2 id="tsheet-h">صفقة جديدة</h2><button class="chip" id="tclose">إغلاق</button></div>
+  <div class="f" style="margin-top:14px"><label>الاتجاه</label><div class="seg" id="t-side"><button data-v="buy" class="on">شراء ▲</button><button data-v="sell">بيع ▼</button></div></div>
+  <div class="two">
+    <div class="f"><label for="t-sym">الأصل</label><select id="t-sym"><option>XAU/USD</option><option>XAG/USD</option><option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>US30</option><option>NAS100</option><option>BTC/USD</option></select></div>
+    <div class="f"><label for="t-date">التاريخ</label><input id="t-date" type="date"></div>
+    <div class="f"><label for="t-entry">سعر الدخول</label><input id="t-entry" inputmode="decimal"></div>
+    <div class="f"><label for="t-sl">وقف الخسارة</label><input id="t-sl" inputmode="decimal"></div>
+  </div>
+  <div class="f"><label>الأهداف (اختياري)</label><div class="four"><input id="t-tp1" inputmode="decimal" placeholder="1" aria-label="الهدف 1"><input id="t-tp2" inputmode="decimal" placeholder="2" aria-label="الهدف 2"><input id="t-tp3" inputmode="decimal" placeholder="3" aria-label="الهدف 3"><input id="t-tp4" inputmode="decimal" placeholder="4" aria-label="الهدف 4"></div></div>
+  <div class="two">
+    <div class="f"><label for="t-lots">حجم اللوت</label><input id="t-lots" inputmode="decimal"></div>
+    <div class="f"><label for="t-status">الحالة</label><select id="t-status"><option value="open">مفتوحة</option><option value="win">رابحة</option><option value="loss">خاسرة</option><option value="be">تعادل</option></select></div>
+    <div class="f"><label for="t-exit">سعر الخروج</label><input id="t-exit" inputmode="decimal"><small>لما تسكرين الصفقة</small></div>
+    <div class="f"><label for="t-pnl">الربح/الخسارة ($)</label><input id="t-pnl" inputmode="decimal"><small>اتركيه فاضي يتحسب من سعر الخروج</small></div>
+  </div>
+  <div class="f"><label>كم هدف تحقق؟</label><div class="seg" id="t-hit"><button data-v="0" class="on">0</button><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button></div></div>
+  <div class="f"><label for="t-notes">ملاحظات</label><textarea id="t-notes" placeholder="ليش دخلتي؟ شنو تعلمتي؟"></textarea></div>
+  <button class="btn wide" id="tsave">حفظ الصفقة</button>
+</div></div>
+
+<style>
+/* ANALYSIS */
+.ladder{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.lt{font-weight:700;font-size:15px;margin-bottom:4px}
+.rung{display:grid;grid-template-columns:14px minmax(0,1fr) auto;align-items:center;gap:10px;padding:5px 0}
+.rung i{width:12px;height:12px;border-radius:50%;background:var(--mute)}
+.rung b{direction:ltr;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rung.r i{background:var(--red)}.rung.s i{background:var(--green)}.rung.cur i{background:var(--ink)}
+.rung.p i,.rung.mc i{background:var(--gold);box-shadow:0 0 0 4px var(--gs)}.rung.p b{color:var(--gold)}
+.rung.so i{background:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 25%,transparent)}.rung.so b{color:var(--red)}
+.rung.buy i{background:var(--green)}.rung.sell i{background:var(--red)}
+.gap{margin-inline-start:5px;border-inline-start:2px dashed var(--line);padding:0 16px;font-size:12px;color:var(--mute)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pill{padding:6px 14px;border-radius:999px;border:1px solid;font-weight:700;font-variant-numeric:tabular-nums;direction:ltr}
+.pill.r{color:var(--red);border-color:color-mix(in srgb,var(--red) 45%,transparent);background:color-mix(in srgb,var(--red) 8%,transparent)}
+.pill.s{color:var(--green);border-color:color-mix(in srgb,var(--green) 45%,transparent);background:color-mix(in srgb,var(--green) 8%,transparent)}
+.pill.g{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 45%,transparent);background:var(--gs)}
+.zone{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));background:var(--gs);margin-top:12px}
+.zone b{color:var(--gold);direction:ltr;font-variant-numeric:tabular-nums}
+details.more{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+details.more summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center;color:var(--gold)}
+.subpanel{display:none}.subpanel.on{display:block}.cpanel{display:none}.cpanel.on{display:grid}
+.rng{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:10px}
+.trade{border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
+.trow{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.trow .seg{margin-inline-start:auto}.trow .seg button{min-height:38px;padding:4px 14px;flex:none}
+.x{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--mute);font-size:20px}
+.ghostadd{width:100%;min-height:48px;border:1px dashed var(--gold);color:var(--gold);background:transparent;border-radius:14px;font-weight:600;margin-bottom:14px}
+.pl{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--bg)}
+.pl b{font-size:20px;direction:ltr;white-space:nowrap}
+.rrow{display:grid;grid-template-columns:3.6em minmax(0,1fr) 4.6em;gap:10px;align-items:center;padding:6px 8px;font-size:14px;border-radius:10px}
+.rrow.hl{background:var(--gs);font-weight:700}.rrow b{direction:ltr;text-align:left;white-space:nowrap}
+.bars{display:grid;gap:3px}.bars i{display:block;height:8px;border-radius:4px;min-width:3px}.bars .l{background:var(--red)}.bars .g{background:var(--gold)}
+.fig{position:relative;min-height:190px;margin-top:14px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;direction:ltr}.fig text{font-size:12px;fill:var(--mute)}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:10px}
+th,td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{color:var(--mute);font-weight:600;font-size:13px}
+td input{min-height:40px;padding:6px 10px;font-size:15px;width:104px}
+tr.nx td{background:var(--gs)}
+.cbar{height:8px;border-radius:4px;background:var(--bg);overflow:hidden;margin:12px 0}.cbar i{display:block;height:100%;background:var(--gold);border-radius:4px}
+.nxt{color:var(--gold);font-weight:600;margin:12px 0 0}
+@media(max-width:520px){.cg{display:none}}
+</style>
+<section class="view" id="v-analysis">
+  <h1 class="pg-h">التحليل</h1>
+  <p class="pg-p">مستوياتج اليومية، وحاسبات إدارة رأس المال، والشارت.</p>
+  <div class="chips" id="atabs" style="margin-bottom:14px">
+    <button class="chip" data-a="brief">إحاطتي اليومية</button>
+    <button class="chip" data-a="calc">طبيب المحفظة</button>
+    <button class="chip" data-a="compound">الربح التراكمي</button>
+    <button class="chip" data-a="chart">الشارت</button>
+  </div>
+
+  <div class="subpanel" id="a-brief">
+    <div class="grid2">
+      <div class="card">
+        <h3 style="margin-bottom:4px">شمعة أمس (D1)</h3>
+        <small>خذيها من شارت اليومي: قمة وقاع وافتتاح وإغلاق أمس.</small>
+        <div class="two" style="margin-top:12px">
+          <div class="f"><label for="v-h">القمة H</label><input id="v-h" inputmode="decimal" value="4180"></div>
+          <div class="f"><label for="v-l">القاع L</label><input id="v-l" inputmode="decimal" value="4120"></div>
+          <div class="f"><label for="v-o">الافتتاح O</label><input id="v-o" inputmode="decimal" value="4135"></div>
+          <div class="f"><label for="v-c">الإغلاق C</label><input id="v-c" inputmode="decimal" value="4150"></div>
+        </div>
+        <div class="f"><label for="v-p">السعر الحالي</label><input id="v-p" inputmode="decimal" placeholder="اختياري، إذا فاضي ناخذ الإغلاق"></div>
+        <h3 style="margin:8px 0 4px">قراءتج انتي</h3>
+        <div class="f"><label>الاتجاه</label><div class="seg" id="v-bias"><button data-v="up">صاعد</button><button data-v="side" class="on">عرضي</button><button data-v="down">هابط</button></div></div>
+        <div class="two">
+          <div class="f"><label for="v-ch">آخر BOS / CHoCH</label><input id="v-ch" inputmode="decimal"></div>
+          <div class="f"><label for="v-zf">منطقة المراقبة من</label><input id="v-zf" inputmode="decimal"></div>
+        </div>
+        <div class="two">
+          <div class="f"><label for="v-zt">إلى</label><input id="v-zt" inputmode="decimal"></div>
+          <div class="f"><label for="v-tol">مسافة التوافق ($)</label><input id="v-tol" inputmode="decimal" value="3"><small>مستويات قريبة من بعض</small></div>
+        </div>
+        <div class="f"><label for="v-note">ملاحظاتي لليوم</label><textarea id="v-note" placeholder="مثلاً: أنطر رجوع لمنطقة الطلب وتأكيد على 15 دقيقة"></textarea></div>
+        <p class="mute" style="margin:0">الأرقام المكتوبة مثال، بدليها بأرقام أمس.</p>
+      </div>
+      <div class="card" id="brief-res"></div>
+    </div>
+  </div>
+
+  <div class="subpanel" id="a-calc">
+    <div class="card" style="padding:12px">
+      <div class="f" style="margin:0"><label for="g-cs">أونصات اللوت الواحد</label>
+        <div class="rh"><input id="g-cs" inputmode="decimal" value="100" style="width:110px"><div class="chips"><button class="chip" data-cs="100">100 · XTB / MT5</button><button class="chip" data-cs="1">1 · عقد بأونصة</button></div></div>
+        <small>تختلف من منصة لمنصة، تأكدي من مواصفات العقد عند وسيطج.</small></div>
+    </div>
+    <div class="chips" id="ctabs" style="margin-bottom:14px"><button class="chip" data-c="lot">حجم العقد</button><button class="chip" data-c="be">سعر التعادل</button><button class="chip" data-c="so">سعر المرجنة</button><button class="chip" data-c="rec">التعافي من الخسارة</button></div>
+
+    <div class="cpanel grid2" id="c-lot">
+      <div class="card">
+        <p class="mute" style="margin-top:0">كم لوت تدخلين عشان لو ضرب الوقف ما تخسرين أكثر من النسبة اللي تحددينها.</p>
+        <div class="two">
+          <div class="f"><label for="l-cap">رأس المال ($)</label><input id="l-cap" inputmode="decimal" value="10000"></div>
+          <div class="f"><label for="l-stop">مسافة الوقف ($)</label><input id="l-stop" inputmode="decimal" value="10"><small>بين الدخول والوقف</small></div>
+        </div>
+        <div class="f"><label for="l-risk">نسبة المخاطرة (%)</label>
+          <div class="rng"><input id="l-risk" inputmode="decimal" value="1"><input type="range" id="l-riskr" min="0.1" max="5" step="0.1" value="1" aria-label="نسبة المخاطرة"></div>
+          <div class="chips" id="l-pre"><button class="chip" data-r="0.5">0.5%</button><button class="chip" data-r="1">1%</button><button class="chip" data-r="2">2%</button><button class="chip" data-r="3">3%</button></div>
+        </div>
+      </div>
+      <div class="card" id="lot-res"></div>
+    </div>
+
+    <div class="cpanel grid2" id="c-be">
+      <div class="card">
+        <p class="mute" style="margin-top:0">عندج أكثر من صفقة بأسعار مختلفة؟ تعرفين عند أي سعر تطلعين بلا ربح ولا خسارة.</p>
+        <div id="trades"></div>
+        <button class="ghostadd" id="add">+ إضافة صفقة</button>
+        <div class="two">
+          <div class="f"><label for="b-com">العمولة لكل لوت ($)</label><input id="b-com" inputmode="decimal" value="1"></div>
+          <div class="f"><label for="b-swap">السواب الإجمالي ($)</label><input id="b-swap" inputmode="decimal" value="0"><small>بالسالب إذا عليج</small></div>
+        </div>
+        <div class="f"><label for="b-cur">السعر الحالي</label><input id="b-cur" inputmode="decimal" value="4140"></div>
+      </div>
+      <div class="card" id="be-res"></div>
+    </div>
+
+    <div class="cpanel grid2" id="c-so">
+      <div class="card">
+        <p class="mute" style="margin-top:0">عند أي سعر يبدأ الوسيط يسكّر صفقاتج غصب. الأرقام موجودة بـ MT5 في تبويب «التداول».</p>
+        <div class="two">
+          <div class="f"><label for="s-eq">صافي القيمة Equity ($)</label><input id="s-eq" inputmode="decimal" value="20000"></div>
+          <div class="f"><label for="s-mg">الهامش المستخدم Margin ($)</label><input id="s-mg" inputmode="decimal" value="840"></div>
+          <div class="f"><label for="s-buy">إجمالي لوت الشراء</label><input id="s-buy" inputmode="decimal" value="1"></div>
+          <div class="f"><label for="s-sell">إجمالي لوت البيع</label><input id="s-sell" inputmode="decimal" value="0"></div>
+        </div>
+        <div class="f"><label for="s-cur">السعر الحالي</label><input id="s-cur" inputmode="decimal" value="4150"></div>
+        <div class="two">
+          <div class="f"><label for="s-so">Stop Out (%)</label><input id="s-so" inputmode="decimal" value="20"><small>حسب الوسيط</small></div>
+          <div class="f"><label for="s-mc">Margin Call (%)</label><input id="s-mc" inputmode="decimal" value="100"></div>
+        </div>
+      </div>
+      <div class="card" id="so-res"></div>
+    </div>
+
+    <div class="cpanel grid2" id="c-rec">
+      <div class="card">
+        <p class="mute" style="margin-top:0">كل ما زادت الخسارة، صار الربح اللي تحتاجينه عشان ترجعين أكبر بكثير.</p>
+        <div class="f"><label for="r-loss">نسبة الخسارة من الحساب (%)</label><input id="r-loss" inputmode="decimal" value="20"></div>
+        <div class="two">
+          <div class="f"><label for="r-risk">مخاطرتج بالصفقة (%)</label><input id="r-risk" inputmode="decimal" value="1"></div>
+          <div class="f"><label for="r-rr">العائد للمخاطرة</label><input id="r-rr" inputmode="decimal" value="2"></div>
+        </div>
+        <div id="r-table"></div>
+      </div>
+      <div class="card" id="rec-res"></div>
+    </div>
+  </div>
+
+  <div class="subpanel" id="a-compound">
+    <div class="grid2">
+      <div class="card">
+        <div class="two">
+          <div class="f"><label for="cp-cap">رأس المال ($)</label><input id="cp-cap" inputmode="decimal" value="10000"></div>
+          <div class="f"><label for="cp-ret">العائد لكل فترة (%)</label><input id="cp-ret" inputmode="decimal" value="2"></div>
+          <div class="f"><label for="cp-n">عدد الفترات</label><input id="cp-n" inputmode="numeric" value="12"></div>
+          <div class="f"><label for="cp-per">نوع الفترة</label><select id="cp-per"><option value="day">يوم تداول</option><option value="week" selected>أسبوع</option><option value="month">شهر</option></select></div>
+        </div>
+        <div class="f"><label for="cp-target">الرصيد المستهدف ($)</label><input id="cp-target" inputmode="decimal" value="15000"><small>اختياري</small></div>
+      </div>
+      <div class="card"><div id="cmp-res"></div><div class="fig"><svg id="c-svg" aria-label="منحنى نمو الرصيد"></svg></div></div>
+    </div>
+    <div class="card" id="c-plan"></div>
+    <div class="card">
+      <div class="rh"><h3>جدول النمو</h3><button class="chip" id="c-copy">نسخ الجدول</button></div>
+      <small>اكتبي رصيدج الفعلي بعد كل فترة، وتشوفين إذا ماشية على الخطة.</small>
+      <div class="scroll"><table id="c-table"></table></div>
+    </div>
+  </div>
+
+  <div class="subpanel" id="a-chart">
+    <div class="chips" id="chsym" style="margin-bottom:10px"><button class="chip on" data-s="OANDA:XAUUSD">الذهب</button><button class="chip" data-s="OANDA:XAGUSD">الفضة</button><button class="chip" data-s="TVC:DXY">الدولار DXY</button><button class="chip" data-s="FX:EURUSD">EUR/USD</button></div>
+    <div class="tv tradingview-widget-container" id="tv-adv" style="height:min(72vh,620px)"><div class="ph">الشارت يحمّل…</div></div>
+    <p class="note">الشارت من TradingView. تقدرين تغيرين الفريم وتضيفين مؤشرات من داخله.</p>
+  </div>
+</section>
+
+<style>
+/* LEARN */
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:10px;overflow:hidden}
+.lesson summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;font-weight:700}
+.lesson summary::-webkit-details-marker{display:none}
+.lesson summary .n{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--gs);color:var(--gold);font-size:14px}
+.lesson summary .chev{margin-inline-start:auto;color:var(--mute);transition:transform .2s}
+.lesson[open] summary .chev{transform:rotate(180deg)}
+.lesson .b{padding:0 16px 16px;color:#e2d8c3}
+.lesson .b p{margin:0 0 10px}.lesson .b ul{margin:0 0 10px;padding-inline-start:20px}
+.lesson .ex{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14px;border-inline-start:3px solid var(--gold)}
+.dict{display:grid;gap:8px}
+.term{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.term b{font-size:16px}.term .en{direction:ltr;color:var(--gold);font-size:13px;font-weight:600;margin-inline-start:8px}
+.term p{margin:4px 0 0;color:#ddd3bd;font-size:15px}
+</style>
+<section class="view" id="v-learn">
+  <h1 class="pg-h">تعلّم</h1>
+  <p class="pg-p">الأساسيات بلهجتنا، وقاموس لكل مصطلح تسمعينه.</p>
+  <div class="chips" id="ltabs" style="margin-bottom:14px"><button class="chip on" data-l="basics">تعلّم الأساسيات</button><button class="chip" data-l="dict">قاموس التداول</button></div>
+  <div class="subpanel on" id="l-basics"></div>
+  <div class="subpanel" id="l-dict">
+    <div class="f"><input id="dq" placeholder="دوري مصطلح… مثلاً سبريد أو Spread" aria-label="بحث في القاموس" style="text-align:right;direction:rtl"></div>
+    <div class="dict" id="dlist"></div>
+  </div>
+</section>
+
+<style>
+/* MORE */
+.rows{display:grid;gap:10px}
+.rowbtn{display:flex;align-items:center;gap:14px;width:100%;text-align:start;padding:12px 14px;border-radius:18px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:16px}
+.rowbtn .ic{width:48px;height:48px;border-radius:14px;flex:none;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#3d321a,#1b1710);border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));color:var(--gold2)}
+.rowbtn .ic svg{width:26px;height:26px}
+.rowbtn small{display:block;font-weight:500}
+.rowbtn .ar{margin-inline-start:auto;color:var(--mute)}
+.page{display:none}.page.on{display:block}
+.steps{counter-reset:s;display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1d1608;font-weight:700}
+</style>
+<section class="view" id="v-more">
+  <div class="page on" id="p-menu">
+    <h1 class="pg-h">المزيد</h1>
+    <div class="rows" id="menu"></div>
+  </div>
+  <div class="page" id="p-news">
+    <h1 class="pg-h">الأخبار</h1>
+    <div class="chips" id="nmode" style="margin-bottom:10px"><button class="chip on" data-n="gold">أخبار الذهب</button><button class="chip" data-n="all">كل الأسواق</button></div>
+    <div class="tv tradingview-widget-container" id="tv-news" style="height:640px"><div class="ph">الأخبار تحمّل…</div></div>
+  </div>
+  <div class="page" id="p-cal">
+    <h1 class="pg-h">التقويم الاقتصادي</h1>
+    <p class="pg-p">الأخبار اللي تحرك الذهب أكثر شي: الفائدة الأمريكية (FOMC)، والتضخم (CPI)، والوظائف (NFP). الأوقات بتوقيت جهازج.</p>
+    <div class="tv tradingview-widget-container" id="tv-cal" style="height:680px"><div class="ph">التقويم يحمّل…</div></div>
+  </div>
+  <div class="page" id="p-markets">
+    <h1 class="pg-h">الأسواق</h1>
+    <div class="tv tradingview-widget-container" id="tv-mkt" style="height:640px"><div class="ph">الأسواق تحمّل…</div></div>
+  </div>
+  <div class="page" id="p-install">
+    <h1 class="pg-h">تثبيت التطبيق</h1>
+    <p class="pg-p">ثبتيه على شاشة الآيفون ويفتح مثل أي تطبيق، بدون متصفح.</p>
+    <ol class="steps">
+      <li><div><b>افتحي الرابط في Safari</b><br><small>لازم Safari بالذات، مو من داخل تيليقرام أو انستقرام.</small></div></li>
+      <li><div><b>اضغطي زر المشاركة</b><br><small>المربع اللي طالع منه سهم، تحت بنص الشاشة.</small></div></li>
+      <li><div><b>اختاري «إضافة إلى الشاشة الرئيسية»</b><br><small>انزلي شوي بالقائمة إذا ما شفتيه.</small></div></li>
+      <li><div><b>اضغطي «إضافة»</b><br><small>يطلع لج أيقونة Nofeeta الذهبية على الشاشة.</small></div></li>
+    </ol>
+    <p class="note" id="inst-state"></p>
+  </div>
+  <div class="page" id="p-backup">
+    <h1 class="pg-h">نسخة احتياطية</h1>
+    <p class="pg-p">كل بياناتج (السجل، الخطة، الإحاطة) محفوظة على هالجهاز بس. نزلي نسخة بين فترة وفترة، وتقدرين ترجعينها على أي جهاز.</p>
+    <div class="card">
+      <button class="btn wide" id="bk-dl">تنزيل نسخة (ملف)</button>
+      <button class="btn ghost wide" id="bk-copy" style="margin-top:10px">نسخ البيانات كنص</button>
+      <div class="f" style="margin-top:16px"><label for="bk-file">استرجاع من ملف</label><input type="file" id="bk-file" accept=".json,application/json"></div>
+      <p class="note" id="bk-msg"></p>
+    </div>
+  </div>
+  <div class="page" id="p-settings">
+    <h1 class="pg-h">الإعدادات</h1>
+    <div class="card">
+      <div class="f"><label for="set-name">اسمج بالترحيب</label><input id="set-name" value="Nofeeta" style="direction:rtl;text-align:right"></div>
+      <div class="f"><label for="set-cs">أونصات اللوت (افتراضي لكل الحسابات)</label><input id="set-cs" inputmode="decimal" value="100"></div>
+      <button class="chip" id="set-wipe" style="margin-top:6px">مسح كل بياناتي من هالجهاز</button>
+      <p class="note">مافي أي بيانات تطلع من جوالج. الأسعار والشارت والأخبار من TradingView.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<nav class="tabbar" aria-label="الأقسام">
+  <button data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>الرئيسية</button>
+  <button data-v="journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3z"/><path d="M5 18a3 3 0 0 1 3-3h11M9 7h6M9 10.5h4"/></svg>سجلّي</button>
+  <button data-v="analysis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 4v16M6 8h-2v6h2M12 6v14M12 10h-2v5h2M18 3v15M18 6h-2v7h2"/></svg>التحليل</button>
+  <button data-v="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg>تعلّم</button>
+  <button data-v="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>المزيد</button>
+</nav>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
