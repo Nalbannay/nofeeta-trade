@@ -40,13 +40,16 @@ KEEP.forEach(i=>{if(S.inputs[i]!=null&&$(i))$(i).value=S.inputs[i]});
 if(S.inputs['g-cs']==null&&pf(S.cs)>0)$('g-cs').value=S.cs;
 
 /* ---------- TradingView ---------- */
-const tvDone={};
+const tvDone={};let tickStale=false,hidAt=0;
+// iPhone freezes the moving strip after the app sleeps or the tab is hidden, so rebuild it on return
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hidAt=Date.now();return}if(hidAt&&Date.now()-hidAt>5000){if(view==='home')tvTicker(true);else tickStale=true}});
+addEventListener('pageshow',e=>{if(e.persisted&&view==='home')tvTicker(true)});
 function tv(id,script,cfg,force){const el=$(id);if(!el||(tvDone[id]&&!force))return;tvDone[id]=1;
   const box=document.createElement('div');box.className='tradingview-widget-container';if(el.style.height)box.style.height='100%';
   box.innerHTML='<div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>';el.replaceChildren(box);
   const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-'+script+'.js';s.async=true;s.text=JSON.stringify(cfg);box.appendChild(s)}
 const TVB={colorTheme:'dark',isTransparent:true,locale:'ar_AE'};
-const tvTicker=()=>tv('tv-ticker','ticker-tape',{...TVB,symbols:[{proName:'OANDA:XAUUSD',title:'الذهب'},{proName:'OANDA:XAGUSD',title:'الفضة'},{proName:'CAPITALCOM:DXY',title:'الدولار DXY'},{proName:'FX:EURUSD',title:'EUR/USD'},{proName:'FX:GBPUSD',title:'GBP/USD'},{proName:'BITSTAMP:BTCUSD',title:'بيتكوين'}],showSymbolLogo:true,displayMode:'adaptive'});
+const tvTicker=force=>tv('tv-ticker','ticker-tape',{...TVB,locale:'en',symbols:[{proName:'OANDA:XAUUSD',title:'الذهب'},{proName:'OANDA:XAGUSD',title:'الفضة'},{proName:'CAPITALCOM:DXY',title:'الدولار DXY'},{proName:'FX:EURUSD',title:'EUR/USD'},{proName:'FX:GBPUSD',title:'GBP/USD'},{proName:'BITSTAMP:BTCUSD',title:'بيتكوين'}],showSymbolLogo:true,displayMode:'adaptive'},force);
 const tvMini=()=>tv('tv-mini','mini-symbol-overview',{...TVB,symbol:'OANDA:XAUUSD',width:'100%',height:'100%',dateRange:'1D',trendLineColor:'rgba(220,176,76,1)',underLineColor:'rgba(220,176,76,0.15)',underLineBottomColor:'rgba(220,176,76,0)',chartOnly:false,noTimeScale:false});
 let chartSym='OANDA:XAUUSD';
 const tvAdv=force=>tv('tv-adv','advanced-chart',{autosize:true,symbol:chartSym,interval:'15',timezone:'Asia/Kuwait',theme:'dark',style:'1',locale:'ar_AE',backgroundColor:'rgba(16,14,10,1)',gridColor:'rgba(49,43,32,0.6)',allow_symbol_change:true,hide_side_toolbar:false,calendar:false,support_host:'https://www.tradingview.com'},force);
@@ -63,7 +66,7 @@ function go(path,replace){const [v,sub]=String(path).split('/');
   if(!VIEWS.includes(v))return;
   view=v;$$('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));$$('.tabbar button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   $('top').classList.remove('sub');
-  if(v==='home'){tvTicker();tvMini()}
+  if(v==='home'){tvTicker(tickStale);tickStale=false;tvMini()}else tickStale=true
   if(v==='analysis'){if(['brief','calc','compound','chart'].includes(sub))asub=sub;showA()}
   if(v==='more')showPage(sub||'menu');
   if(v==='learn'&&['basics','dict','guide'].includes(sub))showL(sub);
