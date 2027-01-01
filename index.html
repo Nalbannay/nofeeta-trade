@@ -59,7 +59,7 @@ textarea{min-height:90px;font-weight:500;resize:vertical}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
-@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}#lot-res{order:-1}}
 .badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-weight:600;font-size:13px;border:1px solid currentColor;white-space:nowrap}
 .ok{color:var(--green)}.mid{color:var(--gold)}.bad{color:var(--red)}.info{color:var(--blue)}
 .neg{color:var(--red)}.pos{color:var(--green)}
@@ -204,7 +204,7 @@ textarea{min-height:90px;font-weight:500;resize:vertical}
   <div class="two">
     <div class="f"><label for="t-lots">حجم اللوت</label><input id="t-lots" inputmode="decimal"></div>
     <div class="f"><label for="t-status">الحالة</label><select id="t-status"><option value="open">مفتوحة</option><option value="win">رابحة</option><option value="loss">خاسرة</option><option value="be">تعادل</option></select></div>
-    <div class="f"><label for="t-exit">سعر الخروج</label><input id="t-exit" inputmode="decimal"><small>لما تسكرين الصفقة</small></div>
+    <div class="f"><label for="t-exit">سعر الخروج</label><input id="t-exit" inputmode="decimal"><small>لما تسكرين الصفقة، والحالة تتغير بروحها</small></div>
     <div class="f"><label for="t-pnl">الربح/الخسارة ($)</label><input id="t-pnl" inputmode="decimal"><small>اتركيه فاضي يتحسب من سعر الخروج</small></div>
   </div>
   <div class="f"><label>كم هدف تحقق؟</label><div class="seg" id="t-hit"><button data-v="0" class="on">0</button><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button></div></div>

@@ -107,7 +107,7 @@ $('tiles').innerHTML=TILES.map(t=>`<button class="tile" data-go="${t[1]}"${t[3]?
 const csFor=s=>/XAU/.test(s)?cs():/XAG/.test(s)?5000:/\/(USD|JPY)/.test(s)&&!/BTC/.test(s)?100000:1;
 const pnlOf=t=>{const m=pf(t.pnl);if(isFinite(m))return m;const e=pf(t.entry),x=pf(t.exit),l=pf(t.lots);if(e>0&&x>0&&l>0){let v=(x-e)*(t.side==='buy'?1:-1)*l*csFor(t.sym);if(/JPY/.test(t.sym))v/=x;return v}return NaN};
 const rOf=t=>{const e=pf(t.entry),x=pf(t.exit),sl=pf(t.sl);if(e>0&&x>0&&sl>0&&e!==sl)return (x-e)*(t.side==='buy'?1:-1)/Math.abs(e-sl);return NaN};
-const STL={open:['info','مفتوحة'],win:['ok','رابحة ✓'],loss:['bad','ضربت الوقف'],be:['mid','تعادل']};
+const STL={open:['info','مفتوحة'],win:['ok','رابحة ✓'],loss:['bad','خاسرة'],be:['mid','تعادل']};
 function card(t){const tps=(t.tp||[]).map(pf),has=tps.some(isFinite),p=pnlOf(t),r=rOf(t),stl=STL[t.status]||STL.open,hit=+t.hit||0;
   const d=t.date?new Date(t.date+'T12:00:00').toLocaleDateString('ar-KW-u-nu-latn',{day:'numeric',month:'long',year:'numeric'}):'';
   return `<div class="tc ${t.side}"><div class="tc-h"><div class="coin">${I.bar}</div><div><h3>${esc(t.sym)}</h3><div class="sub">${d}${pf(t.lots)>0?' · '+f(pf(t.lots))+' لوت':''}</div></div><span class="badge side ${t.side}">${t.side==='buy'?'شراء ▲':'بيع ▼'}</span></div>
@@ -125,7 +125,10 @@ function journal(){const J=S.journal.slice().sort((a,b)=>(b.date||'').localeComp
   const L=J.filter(t=>jf==='all'||t.status===jf);
   $('jlist').innerHTML=L.length?L.map(card).join(''):empty(J.length?'ما فيه صفقات بهالفلتر':'ما سجلتي ولا صفقة للحين.<br>اضغطي «+ صفقة» وسجلي أول وحدة.');
   const last=J[0];$('home-last').innerHTML=last?card(last):`<div class="card">${empty('سجلج فاضي. أول صفقة تسجلينها تطلع هني.')}<button class="btn wide" data-go="journal/new">+ سجلي أول صفقة</button></div>`}
-let editing=null;
+let editing=null,stAuto=true;
+function autoStatus(){if(!stAuto)return;const e=pf($('t-entry').value),x=pf($('t-exit').value),m=pf($('t-pnl').value);
+  const v=isFinite(m)?m:e>0&&x>0?(x-e)*(segVal('t-side')==='sell'?-1:1):NaN;
+  $('t-status').value=!isFinite(v)?'open':v>0?'win':v<0?'loss':'be'}
 const setSeg=(id,v)=>$$('#'+id+' button').forEach(b=>b.classList.toggle('on',b.dataset.v===String(v)));
 const segVal=id=>($$('#'+id+' button.on')[0]||{}).dataset?.v;
 function openSheet(id){const t=S.journal.find(x=>x.id===id);editing=t?t.id:null;
@@ -133,11 +136,11 @@ function openSheet(id){const t=S.journal.find(x=>x.id===id);editing=t?t.id:null;
   setSeg('t-side',t?t.side:'buy');$('t-sym').value=t?t.sym:'XAU/USD';$('t-date').value=t?t.date:todayKW();
   ['entry','sl','lots','exit','pnl','notes'].forEach(k=>$('t-'+k).value=t?t[k]??'':'');
   for(let i=0;i<4;i++)$('t-tp'+(i+1)).value=t&&t.tp?t.tp[i]??'':'';
-  $('t-status').value=t?t.status:'open';setSeg('t-hit',t?+t.hit||0:0);
+  $('t-status').value=t?t.status:'open';setSeg('t-hit',t?+t.hit||0:0);stAuto=!t||t.man===false||(t.man==null&&t.status==='open');autoStatus();
   $('tsheet').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>{const ae=document.activeElement;if(!ae||!$('tsheet').contains(ae)||ae.tagName==='BUTTON')$('t-entry').focus()},50)}
 function closeSheet(){$('tsheet').classList.remove('on');document.body.style.overflow=''}
 function saveTrade(){const e=pf($('t-entry').value);if(!(e>0)){$('t-entry').focus();$('t-entry').style.borderColor='var(--red)';return}
-  const t={id:editing||Date.now().toString(36),side:segVal('t-side')||'buy',sym:$('t-sym').value,date:$('t-date').value||todayKW(),entry:$('t-entry').value,sl:$('t-sl').value,tp:[1,2,3,4].map(i=>$('t-tp'+i).value),lots:$('t-lots').value,status:$('t-status').value,exit:$('t-exit').value,pnl:$('t-pnl').value,hit:+segVal('t-hit')||0,notes:$('t-notes').value.slice(0,2000)};
+  const t={id:editing||Date.now().toString(36),side:segVal('t-side')||'buy',sym:$('t-sym').value,date:$('t-date').value||todayKW(),entry:$('t-entry').value,sl:$('t-sl').value,tp:[1,2,3,4].map(i=>$('t-tp'+i).value),lots:$('t-lots').value,status:$('t-status').value,man:!stAuto,exit:$('t-exit').value,pnl:$('t-pnl').value,hit:+segVal('t-hit')||0,notes:$('t-notes').value.slice(0,2000)};
   const i=S.journal.findIndex(x=>x.id===t.id);if(i>=0)S.journal[i]=t;else S.journal.push(t);save();closeSheet();$('t-entry').style.borderColor='';journal();if(view!=='journal')go('journal')}
 
 /* ---------- ANALYSIS: brief ---------- */
@@ -177,11 +180,11 @@ let trades=Array.isArray(S.calcTrades)&&S.calcTrades.length?S.calcTrades:[{side:
 function lot(){const cap=n('l-cap'),r=n('l-risk'),stop=n('l-stop'),c=cs(),el=$('lot-res');
   $$('#l-pre .chip').forEach(b=>b.classList.toggle('on',pf(b.dataset.r)===r));if(isFinite(r))$('l-riskr').value=Math.min(5,Math.max(.1,r));
   if(!(cap>0&&r>0&&stop>0)){el.innerHTML=empty('اكتبي رأس المال ومسافة الوقف ونسبة المخاطرة');return}
-  const risk=cap*r/100,exact=risk/(stop*c),lots=Math.floor(exact*100+1e-9)/100,act=lots*stop*c,bd=r<=1?['ok','مخاطرة صحية']:r<=2?['mid','مخاطرة مقبولة']:['bad','مخاطرة عالية'];
+  const risk=cap*r/100,exact=risk/(stop*c),lots=Math.floor(exact*100+1e-9)/100,act=lots*stop*c,mn=.01*stop*c,mxs=Math.floor(risk/(.01*c)*100+1e-9)/100,bd=lots<.01?['bad','الوقف بعيد']:r<=1?['ok','مخاطرة صحية']:r<=2?['mid','مخاطرة مقبولة']:['bad','مخاطرة عالية'];
   el.innerHTML=`<div class="rh"><span class="badge ${bd[0]}">${bd[1]}</span><span class="mute">${f(r,1)}% من رأس المال</span></div>
-  <div class="big-l">حجم العقد المقترح</div><div class="big">${lots<.01?'—':f(lots)}</div>
-  <p class="mute c">${lots<.01?'أقل من أصغر عقد (0.01). الوقف بعيد على حجم الحساب':`القيمة الدقيقة ${N(f(exact,3))} لوت، مقرّبة للأسفل`}</p>
-  <div class="stats"><div><span>الخسارة المخططة</span><b class="neg">${usd(risk)}</b></div><div><span>الخسارة الفعلية</span><b>${usd(act)}</b></div><div><span>كل دولار حركة</span><b>${usd(lots*c)}</b></div></div>
+  <div class="big-l">حجم العقد المقترح</div><div class="big${lots<.01?' sm':''}">${lots<.01?'أقل من 0.01':f(lots)}</div>
+  <p class="mute c">${lots<.01?`الصفقة أكبر من المخاطرة اللي حددتيها. أصغر عقد (0.01) يخسرج ${N(usd(mn))}، يعني ${N(f(mn/cap*100,1)+'%')} من حسابج. أبعد وقف يناسبج ${N(usd(mxs))}.`:`القيمة الدقيقة ${N(f(exact,3))} لوت، مقرّبة للأسفل`}</p>
+  <div class="stats"><div><span>الخسارة المخططة</span><b class="neg">${usd(risk)}</b></div><div><span>${lots<.01?'خسارة 0.01 لوت':'الخسارة الفعلية'}</span><b>${usd(lots<.01?mn:act)}</b></div><div><span>كل دولار حركة</span><b>${usd((lots<.01?.01:lots)*c)}</b></div></div>
   <p class="note">بعد 5 خسارات متتالية يبقى ${N(usd(cap*(1-r/100)**5))}، وبعد 10 يبقى ${N(usd(cap*(1-r/100)**10))}.</p>`}
 function renderTrades(){$('trades').innerHTML=trades.map((t,i)=>`<div class="trade" data-i="${i}"><div class="trow"><b>الصفقة ${i+1}</b><div class="seg"><button data-tside="buy" class="${t.side==='buy'?'on':''}" ${t.side==='buy'?'style="color:var(--green)"':''}>شراء</button><button data-tside="sell" class="${t.side==='sell'?'on':''}" ${t.side==='sell'?'style="color:var(--red)"':''}>بيع</button></div>${trades.length>1?`<button class="x" data-del="${i}" aria-label="حذف الصفقة ${i+1}">×</button>`:''}</div>
   <div class="two"><div class="f"><label>سعر الدخول</label><input data-k="price" inputmode="decimal" aria-label="سعر دخول الصفقة ${i+1}"></div><div class="f"><label>حجم اللوت</label><input data-k="lots" inputmode="decimal" aria-label="لوت الصفقة ${i+1}"></div></div></div>`).join('');
@@ -277,7 +280,7 @@ document.addEventListener('input',e=>{const x=e.target;
   if(x.id==='set-cs'){$('g-cs').value=x.value;S.inputs['g-cs']=x.value}
   if(x.id==='g-cs')$$('[data-cs]').forEach(b=>b.classList.toggle('on',pf(b.dataset.cs)===cs()));
   if(x.id&&KEEP.includes(x.id)){S.inputs[x.id]=x.value;save()}
-  if(x.closest('#tsheet'))return;
+  if(x.closest('#tsheet')){if(x.id==='t-status')stAuto=false;else if(/^t-(entry|exit|pnl)$/.test(x.id))autoStatus();return}
   if(x.id==='l-riskr'){S.inputs['l-risk']=x.value;save()}
   if(/^(l-|g-cs|set-cs)/.test(x.id)){lot();be();so()}else if(/^b-/.test(x.id))be();else if(/^s-/.test(x.id))so();else if(/^r-/.test(x.id))rec();else if(/^cp-/.test(x.id))cmp();else if(/^v-/.test(x.id))brief();
   if(/^(g-cs|set-cs)/.test(x.id))journal()});
@@ -299,7 +302,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');
   if(b.dataset.tside){trades[+b.closest('.trade').dataset.i].side=b.dataset.tside;S.calcTrades=trades;save();renderTrades();be();return}
   if(b.dataset.del){trades.splice(+b.dataset.del,1);S.calcTrades=trades;save();renderTrades();be();return}
   if(b.id==='add'){const l=trades[trades.length-1]||{side:'buy'};trades.push({side:l.side,price:'',lots:''});renderTrades();be();const q=$$('[data-k=price]');q[q.length-1].focus();return}
-  if(b.closest('.seg')&&b.dataset.v!=null){$$('button',b.closest('.seg')).forEach(c=>c.classList.toggle('on',c===b));if(b.closest('#v-bias'))brief();return}
+  if(b.closest('.seg')&&b.dataset.v!=null){$$('button',b.closest('.seg')).forEach(c=>c.classList.toggle('on',c===b));if(b.closest('#v-bias'))brief();if(b.closest('#t-side'))autoStatus();return}
   if(b.dataset.f){jf=b.dataset.f;$$('#jfilter .chip').forEach(c=>c.classList.toggle('on',c===b));journal();return}
   if(b.id==='jnew'){openSheet();return}
   if(b.id==='tclose'){closeSheet();return}
