@@ -42,8 +42,9 @@ if(S.inputs['g-cs']==null&&pf(S.cs)>0)$('g-cs').value=S.cs;
 /* ---------- TradingView ---------- */
 const tvDone={};
 function tv(id,script,cfg,force){const el=$(id);if(!el||(tvDone[id]&&!force))return;tvDone[id]=1;
-  el.innerHTML='<div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>';
-  const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-'+script+'.js';s.async=true;s.text=JSON.stringify(cfg);el.appendChild(s)}
+  const box=document.createElement('div');box.className='tradingview-widget-container';if(el.style.height)box.style.height='100%';
+  box.innerHTML='<div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div>';el.replaceChildren(box);
+  const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-'+script+'.js';s.async=true;s.text=JSON.stringify(cfg);box.appendChild(s)}
 const TVB={colorTheme:'dark',isTransparent:true,locale:'ar_AE'};
 const tvTicker=()=>tv('tv-ticker','ticker-tape',{...TVB,symbols:[{proName:'OANDA:XAUUSD',title:'الذهب'},{proName:'OANDA:XAGUSD',title:'الفضة'},{proName:'CAPITALCOM:DXY',title:'الدولار DXY'},{proName:'FX:EURUSD',title:'EUR/USD'},{proName:'FX:GBPUSD',title:'GBP/USD'},{proName:'BITSTAMP:BTCUSD',title:'بيتكوين'}],showSymbolLogo:true,displayMode:'adaptive'});
 const tvMini=()=>tv('tv-mini','mini-symbol-overview',{...TVB,symbol:'OANDA:XAUUSD',width:'100%',height:'100%',dateRange:'1D',trendLineColor:'rgba(220,176,76,1)',underLineColor:'rgba(220,176,76,0.15)',underLineBottomColor:'rgba(220,176,76,0)',chartOnly:false,noTimeScale:false});

@@ -91,6 +91,7 @@ textarea{min-height:90px;font-weight:500;resize:vertical}
 .hero svg.bar3{position:absolute;inset-inline-end:-6px;top:10px;width:132px;height:110px;opacity:.95}
 .hero .acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}
 .tv{color-scheme:normal;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);margin:14px 0}
+.tv[style*="height"] iframe{height:100%!important}
 .tv .ph{padding:16px;color:var(--mute);font-size:14px;text-align:center}
 .ses-now{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .ses-now .clock{font-weight:700;font-size:15px;padding:4px 12px;border-radius:999px;border:1px solid var(--gold);color:var(--gold)}
@@ -125,7 +126,7 @@ textarea{min-height:90px;font-weight:500;resize:vertical}
     <div class="dt" id="today"></div>
     <div class="acts"><button class="btn" data-go="analysis/brief">إحاطتي اليومية</button><button class="btn ghost" data-go="journal/new">+ صفقة جديدة</button></div>
   </div>
-  <div class="tv tradingview-widget-container" id="tv-ticker"><div class="ph">الأسعار المباشرة تطلع هني</div></div>
+  <div class="tv" id="tv-ticker"><div class="ph">الأسعار المباشرة تطلع هني</div></div>
 
   <div class="card" id="sessions"></div>
 
@@ -133,7 +134,7 @@ textarea{min-height:90px;font-weight:500;resize:vertical}
   <div id="home-last"></div>
 
   <div class="ttl"><h2>الذهب الحين</h2><button class="link" data-go="analysis/chart">الشارت ←</button></div>
-  <div class="tv tradingview-widget-container" id="tv-mini" style="height:230px"><div class="ph">شارت الذهب يطلع هني</div></div>
+  <div class="tv" id="tv-mini" style="height:230px"><div class="ph">شارت الذهب يطلع هني</div></div>
 
   <div class="ttl"><h2>أدواتج</h2></div>
   <div class="tiles" id="tiles"></div>
@@ -384,7 +385,7 @@ tr.nx td{background:var(--gs)}
 
   <div class="subpanel" id="a-chart">
     <div class="chips" id="chsym" style="margin-bottom:10px"><button class="chip on" data-s="OANDA:XAUUSD">الذهب</button><button class="chip" data-s="OANDA:XAGUSD">الفضة</button><button class="chip" data-s="CAPITALCOM:DXY">الدولار DXY</button><button class="chip" data-s="FX:EURUSD">EUR/USD</button></div>
-    <div class="tv tradingview-widget-container" id="tv-adv" style="height:min(72vh,620px)"><div class="ph">الشارت يحمّل…</div></div>
+    <div class="tv" id="tv-adv" style="height:min(72vh,620px)"><div class="ph">الشارت يحمّل…</div></div>
     <p class="note">الشارت من TradingView. تقدرين تغيرين الفريم وتضيفين مؤشرات من داخله.</p>
   </div>
 </section>
@@ -438,16 +439,16 @@ tr.nx td{background:var(--gs)}
   <div class="page" id="p-news">
     <h1 class="pg-h">الأخبار</h1>
     <div class="chips" id="nmode" style="margin-bottom:10px"><button class="chip on" data-n="gold">أخبار الذهب</button><button class="chip" data-n="all">كل الأسواق</button></div>
-    <div class="tv tradingview-widget-container" id="tv-news" style="height:640px"><div class="ph">الأخبار تحمّل…</div></div>
+    <div class="tv" id="tv-news" style="height:640px"><div class="ph">الأخبار تحمّل…</div></div>
   </div>
   <div class="page" id="p-cal">
     <h1 class="pg-h">التقويم الاقتصادي</h1>
     <p class="pg-p">الأخبار اللي تحرك الذهب أكثر شي: الفائدة الأمريكية (FOMC)، والتضخم (CPI)، والوظائف (NFP). الأوقات بتوقيت جهازج.</p>
-    <div class="tv tradingview-widget-container" id="tv-cal" style="height:680px"><div class="ph">التقويم يحمّل…</div></div>
+    <div class="tv" id="tv-cal" style="height:680px"><div class="ph">التقويم يحمّل…</div></div>
   </div>
   <div class="page" id="p-markets">
     <h1 class="pg-h">الأسواق</h1>
-    <div class="tv tradingview-widget-container" id="tv-mkt" style="height:640px"><div class="ph">الأسواق تحمّل…</div></div>
+    <div class="tv" id="tv-mkt" style="height:640px"><div class="ph">الأسواق تحمّل…</div></div>
   </div>
   <div class="page" id="p-install">
     <h1 class="pg-h">تثبيت التطبيق</h1>
@@ -475,7 +476,7 @@ tr.nx td{background:var(--gs)}
     <div class="card">
       <div class="f"><label for="set-name">اسمج بالترحيب</label><input id="set-name" value="Nofeeta" style="direction:rtl;text-align:right"></div>
       <div class="f"><label for="set-cs">أونصات اللوت (افتراضي لكل الحسابات)</label><input id="set-cs" inputmode="decimal" value="100"></div>
-      <button class="chip" id="set-wipe" style="margin-top:6px">مسح كل بياناتي من هالجهاز</button><p class="mute c" id="ver" style="margin:14px 0 0">النسخة 5</p>
+      <button class="chip" id="set-wipe" style="margin-top:6px">مسح كل بياناتي من هالجهاز</button><p class="mute c" id="ver" style="margin:14px 0 0">النسخة 6</p>
       <p class="note">مافي أي بيانات تطلع من جوالج. الأسعار والشارت والأخبار من TradingView.</p>
     </div>
   </div>
@@ -490,7 +491,7 @@ tr.nx td{background:var(--gs)}
   <button data-v="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>المزيد</button>
 </nav>
 
-<script src="content.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="content.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
