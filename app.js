@@ -323,5 +323,7 @@ if(S.bias)setSeg('v-bias',S.bias);
 $$('[data-cs]').forEach(b=>b.classList.toggle('on',pf(b.dataset.cs)===cs()));
 renderTrades();greet();sessions();setInterval(()=>{sessions();greet()},30000);
 all();go(fromHash(),true);
-if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let done=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done&&!$('tsheet').classList.contains('on')){done=true;location.reload()}});
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{})}
 }
