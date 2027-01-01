@@ -82,7 +82,7 @@ function showA(){$$('#atabs .chip').forEach(b=>b.classList.toggle('on',b.dataset
 function showC(){$$('#ctabs .chip').forEach(b=>b.classList.toggle('on',b.dataset.c===csub));$$('.cpanel').forEach(p=>p.classList.toggle('on',p.id==='c-'+csub));S.csub=csub;save()}
 
 /* ---------- HOME ---------- */
-function greet(){const h=kwNow().getUTCHours();$('greet').textContent=(h<12?'صباح الخير، ':'مساء الخير، ')+(S.name||'Nofeeta');$('brandName').textContent=S.name||'Nofeeta';
+function greet(){const h=kwNow().getUTCHours();$('greet').textContent=h<12?'صباح الخير':'مساء الخير';
   $('today').textContent=new Date().toLocaleDateString('ar-KW-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kuwait'})}
 const SES=[{n:'سيدني',tz:'Australia/Sydney',o:7,c:16},{n:'طوكيو',tz:'Asia/Tokyo',o:9,c:18},{n:'لندن',tz:'Europe/London',o:8,c:17},{n:'نيويورك',tz:'America/New_York',o:8,c:17}];
 function tzOff(tz,d){try{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(d).map(x=>[x.type,x.value]));
@@ -285,7 +285,7 @@ function showPage(p){const ok=['menu','news','cal','markets','install','backup',
   $$('#v-more .page').forEach(e=>e.classList.toggle('on',e.id==='p-'+p));$('top').classList.toggle('sub',p!=='menu');
   if(p==='news')tvNews();if(p==='cal')tvCal();if(p==='markets')tvMkt();
   if(p==='install'){const st=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;$('inst-state').textContent=st?'التطبيق مثبت عندج ✓':''}
-  if(p==='settings'){$('set-name').value=S.name||'Nofeeta';$('set-cs').value=$('g-cs').value}}
+  if(p==='settings'){$('set-cs').value=$('g-cs').value}}
 function backupData(){return JSON.stringify({app:'nofeeta-trade',v:1,at:new Date().toISOString(),data:S})}
 
 /* ---------- events ---------- */
@@ -295,7 +295,6 @@ document.addEventListener('input',e=>{const x=e.target;
   if(x.dataset.k){trades[+x.closest('.trade').dataset.i][x.dataset.k]=x.value;S.calcTrades=trades;save();be();return}
   if(x.id==='dq'){dict();return}
   if(x.id==='l-riskr')$('l-risk').value=x.value;
-  if(x.id==='set-name'){S.name=x.value.trim().slice(0,30);save();greet();return}
   if(x.id==='set-cs'){$('g-cs').value=x.value;S.inputs['g-cs']=x.value}
   if(x.id==='g-cs')$$('[data-cs]').forEach(b=>b.classList.toggle('on',pf(b.dataset.cs)===cs()));
   if(x.id&&KEEP.includes(x.id)){S.inputs[x.id]=x.value;save()}
