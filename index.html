@@ -59,7 +59,9 @@ textarea{min-height:90px;font-weight:500;resize:vertical}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
-@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}#lot-res{order:-1}}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
+#c-lot.on{display:block}#lot-res{position:sticky;top:calc(var(--th,79px) + 6px);z-index:10;padding:12px 16px;box-shadow:0 10px 24px rgba(0,0,0,.55)}
+.lr{display:flex;align-items:center;justify-content:space-between;gap:12px}.lr .big{font-size:42px;text-align:right}.lr .big.sm{font-size:26px;direction:rtl}.lr .pls{display:grid;gap:2px;justify-items:end;font-weight:600;font-size:15px}.f[hidden]{display:none}
 .badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-weight:600;font-size:13px;border:1px solid currentColor;white-space:nowrap}
 .ok{color:var(--green)}.mid{color:var(--gold)}.bad{color:var(--red)}.info{color:var(--blue)}
 .neg{color:var(--red)}.pos{color:var(--green)}
@@ -301,19 +303,26 @@ tr.nx td{background:var(--gs)}
     </div>
     <div class="chips" id="ctabs" style="margin-bottom:14px"><button class="chip" data-c="lot">حجم العقد</button><button class="chip" data-c="be">سعر التعادل</button><button class="chip" data-c="so">سعر المرجنة</button><button class="chip" data-c="rec">التعافي من الخسارة</button></div>
 
-    <div class="cpanel grid2" id="c-lot">
+    <div class="cpanel" id="c-lot">
+      <div class="card" id="lot-res" aria-live="polite"></div>
+      <div class="grid2">
       <div class="card">
-        <p class="mute" style="margin-top:0">كم لوت تدخلين عشان لو ضرب الوقف ما تخسرين أكثر من النسبة اللي تحددينها.</p>
-        <div class="two">
-          <div class="f"><label for="l-cap">رأس المال ($)</label><input id="l-cap" inputmode="decimal" value="10000"></div>
-          <div class="f"><label for="l-stop">مسافة الوقف ($)</label><input id="l-stop" inputmode="decimal" value="10"><small>بين الدخول والوقف</small></div>
+        <div class="f"><label>نوع الصفقة</label><div class="seg" id="l-side"><button data-v="buy" class="on">شراء ▲</button><button data-v="sell">بيع ▼</button></div></div>
+        <div class="three">
+          <div class="f"><label for="l-entry">الدخول</label><input id="l-entry" inputmode="decimal" placeholder="0.00"></div>
+          <div class="f"><label for="l-sl" class="neg">الوقف</label><input id="l-sl" inputmode="decimal" placeholder="0.00"></div>
+          <div class="f"><label for="l-tp" class="pos">الهدف</label><input id="l-tp" inputmode="decimal" placeholder="اختياري"></div>
         </div>
-        <div class="f"><label for="l-risk">نسبة المخاطرة (%)</label>
-          <div class="rng"><input id="l-risk" inputmode="decimal" value="1"><input type="range" id="l-riskr" min="0.1" max="5" step="0.1" value="1" aria-label="نسبة المخاطرة"></div>
+        <div class="f"><label for="l-cap">رأس المال ($)</label><input id="l-cap" inputmode="decimal" value="10000"></div>
+        <div class="f"><label>المخاطرة</label><div class="seg" id="l-mode"><button data-v="pct" class="on">نسبة %</button><button data-v="amt">مبلغ $</button></div></div>
+        <div class="f" id="l-pctbox">
+          <div class="rng"><input id="l-risk" inputmode="decimal" value="1" aria-label="نسبة المخاطرة"><input type="range" id="l-riskr" min="0.1" max="5" step="0.1" value="1" aria-label="نسبة المخاطرة"></div>
           <div class="chips" id="l-pre"><button class="chip" data-r="0.5">0.5%</button><button class="chip" data-r="1">1%</button><button class="chip" data-r="2">2%</button><button class="chip" data-r="3">3%</button></div>
         </div>
+        <div class="f" id="l-amtbox" hidden><input id="l-amt" inputmode="decimal" aria-label="مبلغ المخاطرة بالدولار"><small>أقصى مبلغ تخسرينه لو ضرب الوقف</small></div>
       </div>
-      <div class="card" id="lot-res"></div>
+      <div class="card" id="lot-more"></div>
+      </div>
     </div>
 
     <div class="cpanel grid2" id="c-be">
@@ -476,7 +485,7 @@ tr.nx td{background:var(--gs)}
     <div class="card">
       <div class="f"><label for="set-name">اسمج بالترحيب</label><input id="set-name" value="Nofeeta" style="direction:rtl;text-align:right"></div>
       <div class="f"><label for="set-cs">أونصات اللوت (افتراضي لكل الحسابات)</label><input id="set-cs" inputmode="decimal" value="100"></div>
-      <button class="chip" id="set-wipe" style="margin-top:6px">مسح كل بياناتي من هالجهاز</button><p class="mute c" id="ver" style="margin:14px 0 0">النسخة 6</p>
+      <button class="chip" id="set-wipe" style="margin-top:6px">مسح كل بياناتي من هالجهاز</button><p class="mute c" id="ver" style="margin:14px 0 0">النسخة 7</p>
       <p class="note">مافي أي بيانات تطلع من جوالج. الأسعار والشارت والأخبار من TradingView.</p>
     </div>
   </div>
@@ -491,7 +500,7 @@ tr.nx td{background:var(--gs)}
   <button data-v="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>المزيد</button>
 </nav>
 
-<script src="content.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="content.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
