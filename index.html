@@ -272,10 +272,10 @@ tr.nx td{background:var(--gs)}
         <h3 style="margin-bottom:4px">شمعة أمس (D1)</h3>
         <small>خذيها من شارت اليومي: قمة وقاع وافتتاح وإغلاق أمس.</small>
         <div class="two" style="margin-top:12px">
-          <div class="f"><label for="v-h">القمة H</label><input id="v-h" inputmode="decimal" value="4180"></div>
-          <div class="f"><label for="v-l">القاع L</label><input id="v-l" inputmode="decimal" value="4120"></div>
-          <div class="f"><label for="v-o">الافتتاح O</label><input id="v-o" inputmode="decimal" value="4135"></div>
-          <div class="f"><label for="v-c">الإغلاق C</label><input id="v-c" inputmode="decimal" value="4150"></div>
+          <div class="f"><label for="v-h">القمة H</label><input id="v-h" inputmode="decimal" value="3594"></div>
+          <div class="f"><label for="v-l">القاع L</label><input id="v-l" inputmode="decimal" value="3509"></div>
+          <div class="f"><label for="v-o">الافتتاح O</label><input id="v-o" inputmode="decimal" value="3521"></div>
+          <div class="f"><label for="v-c">الإغلاق C</label><input id="v-c" inputmode="decimal" value="3577"></div>
         </div>
         <div class="f"><label for="v-p">السعر الحالي</label><input id="v-p" inputmode="decimal" placeholder="اختياري، إذا فاضي ناخذ الإغلاق"></div>
         <h3 style="margin:8px 0 4px">قراءتج انتي</h3>
@@ -313,10 +313,10 @@ tr.nx td{background:var(--gs)}
           <div class="f"><label for="l-sl" class="neg">الوقف</label><input id="l-sl" inputmode="decimal" placeholder="0.00"></div>
           <div class="f"><label for="l-tp" class="pos">الهدف</label><input id="l-tp" inputmode="decimal" placeholder="اختياري"></div>
         </div>
-        <div class="f"><label for="l-cap">رأس المال ($)</label><input id="l-cap" inputmode="decimal" value="10000"></div>
+        <div class="f"><label for="l-cap">رأس المال ($)</label><input id="l-cap" inputmode="decimal" value="500"></div>
         <div class="f"><label>المخاطرة</label><div class="seg" id="l-mode"><button data-v="pct" class="on">نسبة %</button><button data-v="amt">مبلغ $</button></div></div>
         <div class="f" id="l-pctbox">
-          <div class="rng"><input id="l-risk" inputmode="decimal" value="1" aria-label="نسبة المخاطرة"><input type="range" id="l-riskr" min="0.1" max="5" step="0.1" value="1" aria-label="نسبة المخاطرة"></div>
+          <div class="rng"><input id="l-risk" inputmode="decimal" value="2" aria-label="نسبة المخاطرة"><input type="range" id="l-riskr" min="0.1" max="5" step="0.1" value="2" aria-label="نسبة المخاطرة"></div>
           <div class="chips" id="l-pre"><button class="chip" data-r="0.5">0.5%</button><button class="chip" data-r="1">1%</button><button class="chip" data-r="2">2%</button><button class="chip" data-r="3">3%</button></div>
         </div>
         <div class="f" id="l-amtbox" hidden><input id="l-amt" inputmode="decimal" aria-label="مبلغ المخاطرة بالدولار"><small>أقصى مبلغ تخسرينه لو ضرب الوقف</small></div>
@@ -334,7 +334,7 @@ tr.nx td{background:var(--gs)}
           <div class="f"><label for="b-com">العمولة لكل لوت ($)</label><input id="b-com" inputmode="decimal" value="1"></div>
           <div class="f"><label for="b-swap">السواب الإجمالي ($)</label><input id="b-swap" inputmode="decimal" value="0"><small>بالسالب إذا عليج</small></div>
         </div>
-        <div class="f"><label for="b-cur">السعر الحالي</label><input id="b-cur" inputmode="decimal" value="4140"></div>
+        <div class="f"><label for="b-cur">السعر الحالي</label><input id="b-cur" inputmode="decimal" value="3570"></div>
       </div>
       <div class="card" id="be-res"></div>
     </div>
@@ -343,12 +343,12 @@ tr.nx td{background:var(--gs)}
       <div class="card">
         <p class="mute" style="margin-top:0">عند أي سعر يبدأ الوسيط يسكّر صفقاتج غصب. الأرقام موجودة بـ MT5 في تبويب «التداول».</p>
         <div class="two">
-          <div class="f"><label for="s-eq">صافي القيمة Equity ($)</label><input id="s-eq" inputmode="decimal" value="20000"></div>
-          <div class="f"><label for="s-mg">الهامش المستخدم Margin ($)</label><input id="s-mg" inputmode="decimal" value="840"></div>
-          <div class="f"><label for="s-buy">إجمالي لوت الشراء</label><input id="s-buy" inputmode="decimal" value="1"></div>
+          <div class="f"><label for="s-eq">صافي القيمة Equity ($)</label><input id="s-eq" inputmode="decimal" value="500"></div>
+          <div class="f"><label for="s-mg">الهامش المستخدم Margin ($)</label><input id="s-mg" inputmode="decimal" value="7"></div>
+          <div class="f"><label for="s-buy">إجمالي لوت الشراء</label><input id="s-buy" inputmode="decimal" value="0.01"></div>
           <div class="f"><label for="s-sell">إجمالي لوت البيع</label><input id="s-sell" inputmode="decimal" value="0"></div>
         </div>
-        <div class="f"><label for="s-cur">السعر الحالي</label><input id="s-cur" inputmode="decimal" value="4150"></div>
+        <div class="f"><label for="s-cur">السعر الحالي</label><input id="s-cur" inputmode="decimal" value="3578"></div>
         <div class="two">
           <div class="f"><label for="s-so">Stop Out (%)</label><input id="s-so" inputmode="decimal" value="20"><small>حسب الوسيط</small></div>
           <div class="f"><label for="s-mc">Margin Call (%)</label><input id="s-mc" inputmode="decimal" value="100"></div>
@@ -362,7 +362,7 @@ tr.nx td{background:var(--gs)}
         <p class="mute" style="margin-top:0">كل ما زادت الخسارة، صار الربح اللي تحتاجينه عشان ترجعين أكبر بكثير.</p>
         <div class="f"><label for="r-loss">نسبة الخسارة من الحساب (%)</label><input id="r-loss" inputmode="decimal" value="20"></div>
         <div class="two">
-          <div class="f"><label for="r-risk">مخاطرتج بالصفقة (%)</label><input id="r-risk" inputmode="decimal" value="1"></div>
+          <div class="f"><label for="r-risk">مخاطرتج بالصفقة (%)</label><input id="r-risk" inputmode="decimal" value="2"></div>
           <div class="f"><label for="r-rr">العائد للمخاطرة</label><input id="r-rr" inputmode="decimal" value="2"></div>
         </div>
         <div id="r-table"></div>
@@ -375,12 +375,12 @@ tr.nx td{background:var(--gs)}
     <div class="grid2">
       <div class="card">
         <div class="two">
-          <div class="f"><label for="cp-cap">رأس المال ($)</label><input id="cp-cap" inputmode="decimal" value="10000"></div>
+          <div class="f"><label for="cp-cap">رأس المال ($)</label><input id="cp-cap" inputmode="decimal" value="500"></div>
           <div class="f"><label for="cp-ret">العائد لكل فترة (%)</label><input id="cp-ret" inputmode="decimal" value="2"></div>
           <div class="f"><label for="cp-n">عدد الفترات</label><input id="cp-n" inputmode="numeric" value="12"></div>
           <div class="f"><label for="cp-per">نوع الفترة</label><select id="cp-per"><option value="day">يوم تداول</option><option value="week" selected>أسبوع</option><option value="month">شهر</option></select></div>
         </div>
-        <div class="f"><label for="cp-target">الرصيد المستهدف ($)</label><input id="cp-target" inputmode="decimal" value="15000"><small>اختياري</small></div>
+        <div class="f"><label for="cp-target">الرصيد المستهدف ($)</label><input id="cp-target" inputmode="decimal" value="600"><small>اختياري</small></div>
       </div>
       <div class="card"><div id="cmp-res"></div><div class="fig"><svg id="c-svg" aria-label="منحنى نمو الرصيد"></svg></div></div>
     </div>
@@ -485,7 +485,7 @@ tr.nx td{background:var(--gs)}
     <div class="card">
       <div class="f"><label for="set-name">اسمج بالترحيب</label><input id="set-name" value="Nofeeta" style="direction:rtl;text-align:right"></div>
       <div class="f"><label for="set-cs">أونصات اللوت (افتراضي لكل الحسابات)</label><input id="set-cs" inputmode="decimal" value="100"></div>
-      <button class="chip" id="set-wipe" style="margin-top:6px">مسح كل بياناتي من هالجهاز</button><p class="mute c" id="ver" style="margin:14px 0 0">النسخة 8</p>
+      <button class="chip" id="set-wipe" style="margin-top:6px">مسح كل بياناتي من هالجهاز</button><p class="mute c" id="ver" style="margin:14px 0 0">النسخة 9</p>
       <p class="note">مافي أي بيانات تطلع من جوالج. الأسعار والشارت والأخبار من TradingView.</p>
     </div>
   </div>
@@ -500,7 +500,7 @@ tr.nx td{background:var(--gs)}
   <button data-v="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>المزيد</button>
 </nav>
 
-<script src="content.js?v=8"></script>
-<script src="app.js?v=8"></script>
+<script src="content.js?v=9"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

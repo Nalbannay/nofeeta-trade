@@ -180,7 +180,8 @@ function brief(){const H=n('v-h'),L=n('v-l'),O=n('v-o'),C=n('v-c'),el=$('brief-r
   </details><p class="note">مستويات للمراقبة، مو توصية. القرار وإدارة المخاطرة عليج.</p>`}
 
 /* ---------- ANALYSIS: calculators ---------- */
-let trades=Array.isArray(S.calcTrades)&&S.calcTrades.length?S.calcTrades:[{side:'buy',price:'4200',lots:'1'},{side:'buy',price:'4100',lots:'1'}];
+const oldEx='[{"side":"buy","price":"4200","lots":"1"},{"side":"buy","price":"4100","lots":"1"}]';
+let trades=Array.isArray(S.calcTrades)&&S.calcTrades.length&&JSON.stringify(S.calcTrades)!==oldEx?S.calcTrades:[{side:'buy',price:'3578',lots:'0.01'},{side:'buy',price:'3568',lots:'0.01'}];
 let lotPlan=null;
 function lot(){const cap=n('l-cap'),en=n('l-entry'),sl=n('l-sl'),tp=n('l-tp'),c=cs(),side=segVal('l-side')||'buy',amtMode=segVal('l-mode')==='amt',d=side==='buy'?1:-1,el=$('lot-res'),more=$('lot-more');
   $('l-pctbox').hidden=amtMode;$('l-amtbox').hidden=!amtMode;lotPlan=null;
