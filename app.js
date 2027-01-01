@@ -1,3 +1,4 @@
+/* © 2027 Nofeeta Trading. All rights reserved. */
 {
 const $=i=>document.getElementById(i),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const K='nofeeta-trade-v1';
@@ -278,7 +279,7 @@ function dict(){const q=$('dq').value.trim().toLowerCase(),D=(window.DICT||[]).f
   $('dlist').innerHTML=D.length?D.map(d=>`<div class="term"><b>${esc(d[0])}</b><span class="en">${esc(d[1])}</span><p>${esc(d[2])}</p></div>`).join(''):empty('ما لقيت هالمصطلح')}
 
 /* ---------- MORE ---------- */
-const MENU=[['guide','دليل التطبيق','شرح كل قسم وروتين يومي','book'],['news','الأخبار','عناوين الذهب والأسواق','news'],['cal','التقويم الاقتصادي','الأخبار المؤثرة ومواعيدها','cal'],['markets','الأسواق','نظرة على المعادن والعملات والمؤشرات','globe'],['install','تثبيت التطبيق','حطيه على شاشة الآيفون','dl'],['backup','نسخة احتياطية','نزلي بياناتج أو رجعيها','shield'],['settings','الإعدادات','اسمج وحجم اللوت','gear']];
+const MENU=[['guide','دليل التطبيق','شرح كل قسم وروتين يومي','book'],['news','الأخبار','عناوين الذهب والأسواق','news'],['cal','التقويم الاقتصادي','الأخبار المؤثرة ومواعيدها','cal'],['markets','الأسواق','نظرة على المعادن والعملات والمؤشرات','globe'],['install','تثبيت التطبيق','حطيه على شاشة الآيفون','dl'],['backup','نسخة احتياطية','نزلي بياناتج أو رجعيها','shield'],['settings','الإعدادات','أونصات اللوت ورقم النسخة','gear']];
 $('menu').innerHTML=MENU.map(m=>`<button class="rowbtn" data-go="${m[0]==='guide'?'learn/guide':'more/'+m[0]}"><span class="ic">${I[m[3]]}</span><span>${m[1]}<small class="mute">${m[2]}</small></span><span class="ar">←</span></button>`).join('');
 function showL(l){$$('#ltabs .chip').forEach(c=>c.classList.toggle('on',c.dataset.l===l));$$('#v-learn .subpanel').forEach(p=>p.classList.toggle('on',p.id==='l-'+l));if(l==='dict')dict()}
 function showPage(p){const ok=['menu','news','cal','markets','install','backup','settings'];if(!ok.includes(p))p='menu';

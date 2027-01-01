@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- © 2027 Nofeeta Trading. All rights reserved. -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -75,6 +76,7 @@ textarea{min-height:90px;font-weight:500;resize:vertical}
 .stats span{font-size:12px;color:var(--mute)}.stats b{font-size:17px;direction:ltr;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:420px){.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .note{font-size:14px;color:var(--mute);margin:12px 0 0}
+.copy{text-align:center;color:var(--mute);font-size:12px;padding:22px 0 6px}
 .empty{color:var(--mute);text-align:center;padding:34px 10px}
 .warn{border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);background:color-mix(in srgb,var(--gold) 7%,transparent);border-radius:16px;padding:12px 14px;font-size:14px;color:var(--mute)}
 </style>
@@ -484,11 +486,12 @@ tr.nx td{background:var(--gs)}
     <h1 class="pg-h">الإعدادات</h1>
     <div class="card">
       <div class="f"><label for="set-cs">أونصات اللوت (افتراضي لكل الحسابات)</label><input id="set-cs" inputmode="decimal" value="100"></div>
-      <button class="chip" id="set-wipe" style="margin-top:6px">مسح كل بياناتي من هالجهاز</button><p class="mute c" id="ver" style="margin:14px 0 0">النسخة 10</p>
+      <button class="chip" id="set-wipe" style="margin-top:6px">مسح كل بياناتي من هالجهاز</button><p class="mute c" id="ver" style="margin:14px 0 0">النسخة 11</p>
       <p class="note">مافي أي بيانات تطلع من جوالج. الأسعار والشارت والأخبار من TradingView.</p>
     </div>
   </div>
 </section>
+<footer class="copy">© <span class="num">2027</span> Nofeeta Trading · جميع الحقوق محفوظة</footer>
 </main>
 
 <nav class="tabbar" aria-label="الأقسام">
@@ -499,7 +502,7 @@ tr.nx td{background:var(--gs)}
   <button data-v="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>المزيد</button>
 </nav>
 
-<script src="content.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<script src="content.js?v=11"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>
