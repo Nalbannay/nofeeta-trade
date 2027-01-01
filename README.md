@@ -12,4 +12,4 @@
 
 ---
 
-© 2027 Nofeeta Trading · جميع الحقوق محفوظة. التفاصيل في ملف [LICENSE](LICENSE).
+© 2026 Nofeeta Trading · جميع الحقوق محفوظة. التفاصيل في ملف [LICENSE](LICENSE).

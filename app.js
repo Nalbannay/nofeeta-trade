@@ -1,4 +1,4 @@
-/* © 2027 Nofeeta Trading. All rights reserved. */
+/* © 2026 Nofeeta Trading. All rights reserved. */
 {
 const $=i=>document.getElementById(i),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const K='nofeeta-trade-v1';
