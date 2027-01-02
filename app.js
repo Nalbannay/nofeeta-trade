@@ -105,7 +105,7 @@ function sessions(){const now=new Date(),kw=(now.getUTCHours()*60+now.getUTCMinu
   <div class="ses-g">${st.map(s=>`<div><b>${s.n}</b><span class="st ${s.open?'ok':'mute'}">${s.open?'مفتوحة الحين · باقي '+dur(s.left):'مسكرة · تفتح بعد '+dur(s.nx)}</span><div class="hr num">${hm(s.kO)} – ${hm(s.kC)}</div></div>`).join('')}</div>
   ${hot?`<div class="warn gold-hot">أقوى حركة للذهب لما لندن ونيويورك مفتوحين مع بعض: <b class="num" style="color:var(--gold)">${hot}</b> بتوقيت الكويت.</div>`:''}
   <p class="note" style="margin-top:10px">${openN.length?'مفتوح الحين: '+openN.join('، '):'كل الجلسات مسكرة الحين'}${next?` · الجاية: ${next.n} بعد ${dur(next.nx)}`:''}</p>`}
-const TILES=[['حجم العقد','analysis/calc','calc','lot'],['إحاطتي اليومية','analysis/brief','levels'],['سجلّي','journal','book'],['الربح التراكمي','analysis/compound','coins'],['الشارت','analysis/chart','chart'],['التقويم الاقتصادي','more/cal','cal'],['الأخبار','more/news','news'],['الأسواق','more/markets','globe'],['تعلّم','learn','school']];
+const TILES=[['حجم العقد','analysis/calc','calc','lot'],['مستويات اليوم','analysis/brief','levels'],['سجلّي','journal','book'],['الربح التراكمي','analysis/compound','coins'],['الشارت','analysis/chart','chart'],['التقويم الاقتصادي','more/cal','cal'],['الأخبار','more/news','news'],['الأسواق','more/markets','globe'],['تعلّم','learn','school']];
 $('tiles').innerHTML=TILES.map(t=>`<button class="tile" data-go="${t[1]}"${t[3]?` data-c="${t[3]}"`:''}><span class="ic">${I[t[2]]}</span>${t[0]}</button>`).join('');
 
 /* ---------- JOURNAL ---------- */
@@ -166,7 +166,7 @@ function brief(){const H=n('v-h'),L=n('v-l'),O=n('v-o'),C=n('v-c'),el=$('brief-r
   const res=uniq(all.filter(x=>x.v>P+.01).map(x=>x.v).sort((a,b)=>a-b)).slice(0,3),sup=uniq(all.filter(x=>x.v<P-.01).map(x=>x.v).sort((a,b)=>b-a)).slice(0,3);
   const bias=S.bias,bb=bias==='up'?['ok','صاعد ▲']:bias==='down'?['bad','هابط ▼']:['mid','عرضي'];
   const ds=new Date().toLocaleDateString('ar-KW-u-nu-latn',{weekday:'long',day:'numeric',month:'long',timeZone:'Asia/Kuwait'});
-  el.innerHTML=`<div class="rh"><div><h2 style="font-size:20px">إحاطتي اليومية</h2><small>${ds}</small></div><span class="badge ${bb[0]}">${bb[1]}</span></div>
+  el.innerHTML=`<div class="rh"><div><h2 style="font-size:20px">مستويات اليوم</h2><small>${ds}</small></div><span class="badge ${bb[0]}">${bb[1]}</span></div>
   <div class="big-l">${cur.t}</div><div class="big sm">${f(P)}</div><p class="mute c">مدى أمس ${N(f(R)+'$')}${ch>0?` · آخر BOS/CHoCH عند ${N(f(ch))}`:''}</p>
   ${zf>0&&zt>0?`<div class="zone"><span>منطقة المراقبة</span><b>${f(Math.min(zf,zt))} – ${f(Math.max(zf,zt))}</b></div>`:''}
   <div style="margin-top:14px"><small>أقرب مقاومات</small><div class="pills">${res.map(v=>`<span class="pill r">${f(v)}</span>`).join('')||'<span class="mute">—</span>'}</div></div>
